@@ -1,0 +1,369 @@
+.reservationSection {
+  position: relative;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.topDivider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--border-medium) 30%, var(--border-medium) 70%, transparent 100%);
+  z-index: 2;
+}
+
+.backgroundCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glowOrb {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(232, 105, 79, 0.05) 0%, transparent 60%);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.glowOrbSecondary {
+  position: absolute;
+  bottom: 10%;
+  left: 5%;
+  width: 30vw;
+  height: 30vw;
+  background: radial-gradient(circle, rgba(200, 155, 90, 0.04) 0%, transparent 60%);
+  border-radius: 50%;
+  filter: blur(50px);
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(5rem, 10vw, 8rem);
+  padding-bottom: clamp(5rem, 10vw, 8rem);
+}
+
+/* ══════════════════════════════════════════
+   GRID — Content and Form as balanced diptych
+   Both columns share visual weight and vertical
+   alignment to feel like one composed reservation block
+   ══════════════════════════════════════════ */
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── Content Column — Left narrative pillar ── */
+.contentColumn {
+  padding-top: 0.5rem;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  margin-bottom: var(--compose-kicker-gap);
+  font-weight: 400;
+}
+
+.kicker::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.title {
+  color: var(--text-primary);
+  margin-bottom: var(--compose-title-desc-gap);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.titleAccent {
+  color: var(--accent-primary);
+  font-style: italic;
+  font-family: var(--font-serif);
+  display: block;
+  opacity: 0.7;
+}
+
+.description {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.85;
+  max-width: 460px;
+  margin-bottom: var(--compose-desc-meta-gap);
+}
+
+/* ══════════════════════════════════════
+   TRUST SIGNALS — Integrated narrative elements
+   Tightly stacked with controlled rhythm
+   ══════════════════════════════════════ */
+.trustSignals {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.trustItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color 0.4s ease;
+}
+
+.trustItem:first-child {
+  padding-top: 0;
+}
+
+.trustItem:hover {
+  border-color: var(--border-medium);
+}
+
+.trustItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.trustIcon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trustContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.trustTitle {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.trustSub {
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+/* ══════════════════════════════════════════
+   FORM CARD — Balanced counterpart to content
+   Vertically aligned with content column
+   Shared top-edge accent line creates visual connection
+   ══════════════════════════════════════════ */
+.formColumn {
+  width: 100%;
+}
+
+.formCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top accent line — visual connector to content column */
+.formCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 60%, transparent 100%);
+  opacity: 0.6;
+}
+
+/* Subtle inner highlight */
+.formCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(232, 105, 79, 0.015) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+.formHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  z-index: 1;
+}
+
+.formHeaderIcon {
+  color: var(--accent-secondary);
+}
+
+.formHeaderText {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: clamp(2rem, 4vw, 3rem);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+
+.inputGroup:focus-within .label {
+  color: var(--accent-primary);
+}
+
+.input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-medium);
+  padding: 0.85rem 0;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  outline: none;
+  transition: border-color 0.4s ease;
+  border-radius: 0;
+  width: 100%;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.input:focus {
+  border-color: var(--accent-primary);
+}
+
+/* Select styling */
+.selectWrapper {
+  position: relative;
+}
+
+.selectWrapper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--text-muted);
+  pointer-events: none;
+  transition: border-color 0.3s;
+}
+
+.selectWrapper:focus-within::after {
+  border-top-color: var(--accent-primary);
+}
+
+select.input {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 1.5rem;
+}
+
+select.input option {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+/* ── Form Actions — Tight to form content ── */
+.formAction {
+  padding: 0 clamp(2rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
+  position: relative;
+  z-index: 1;
+}
+
+.submitBtn {
+  width: 100%;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 1;
+}
+
+.formFooter svg {
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+}

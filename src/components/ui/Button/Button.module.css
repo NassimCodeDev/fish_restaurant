@@ -1,0 +1,170 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 0;
+  overflow: hidden;
+  transition: all 0.5s var(--ease-out-expo);
+  isolation: isolate;
+  outline: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.button:hover .icon {
+  transform: translateX(4px) scale(1.08);
+}
+
+.button:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* Focus Visible — Accessibility */
+.button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* ── PRIMARY — Forged Coral Action ── */
+.primary {
+  background: var(--accent-primary);
+  color: var(--bg-deep);
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 0 0 0 var(--accent-primary-glow);
+}
+
+.primary:hover {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  box-shadow: 0 8px 32px -4px var(--accent-primary-glow), 0 0 0 1px rgba(232, 105, 79, 0.1);
+  transform: translateY(-2px);
+}
+
+.primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px var(--accent-primary-glow);
+}
+
+/* ── SECONDARY — Obsidian Shell ── */
+.secondary {
+  background: rgba(16, 21, 28, 0.85);
+  backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.secondary:hover {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-deep);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ── OUTLINE — Ghost Frame ── */
+.outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+/* ── TEXT — Minimal ── */
+.text {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 0 !important;
+  height: auto !important;
+}
+
+.text:hover {
+  color: var(--accent-primary);
+}
+
+/* ── Hover Shimmer — Primary Only ── */
+.shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  z-index: 1;
+  transition: left 0s;
+  pointer-events: none;
+}
+
+.button:hover .shimmer {
+  left: 200%;
+  transition: left 0.9s ease;
+}
+
+/* ── Hover Glow — Ambient light behind primary ── */
+.hoverGlow {
+  position: absolute;
+  inset: -4px;
+  background: var(--accent-primary);
+  filter: blur(20px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.5s var(--ease-out-expo);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.button:hover .hoverGlow {
+  opacity: 0.15;
+}
+
+/* ── Size Scale ── */
+.sm {
+  height: 2.75rem;
+  padding: 0 1.75rem;
+  font-size: 0.7rem;
+}
+
+.md {
+  height: 3.25rem;
+  padding: 0 2.25rem;
+  font-size: 0.75rem;
+}
+
+.lg {
+  height: 4rem;
+  padding: 0 3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+}
