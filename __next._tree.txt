@@ -1,0 +1,3 @@
+:HL["/fish_restaurant/_next/static/chunks/0.-j_fqmdc4lm.css","style"]
+:HL["/fish_restaurant/_next/static/chunks/0j_sylgbc9kh5.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"OpMG_Y5s71PNugXLGYaX9"}
